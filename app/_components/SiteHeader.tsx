@@ -39,7 +39,7 @@ export default function SiteHeader() {
 
           <a
             href={contactLink.href}
-            className="hidden border border-ink px-4 py-2 text-[11px] font-medium uppercase tracking-[0.08em] transition-colors hover:bg-ink hover:text-paper lg:inline-block"
+            className="hidden border border-ink px-4 py-2 text-[11px] font-medium uppercase tracking-[0.08em] press hover:bg-ink hover:text-paper lg:inline-block"
           >
             {contactLink.label}
           </a>
@@ -50,10 +50,10 @@ export default function SiteHeader() {
               <span className="group-open:hidden">Menu</span>
               <span className="hidden group-open:inline">Close</span>
             </summary>
-            <ul className="absolute right-0 top-9 w-48 border border-line bg-paper py-2 text-sm shadow-[0_12px_30px_-12px_rgba(0,0,0,0.25)]">
+            <ul className="menu-panel absolute right-0 top-9 w-48 border border-line bg-paper py-2 text-sm shadow-[0_12px_30px_-12px_rgba(0,0,0,0.25)]">
               {[{ label: "Home", href: "/" }, ...nav, contactLink].map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="block px-4 py-2 hover:bg-stone">
+                  <a href={item.href} className="block px-4 py-2 transition-colors hover:bg-stone">
                     {item.label}
                   </a>
                 </li>

@@ -54,7 +54,7 @@ export default function SiteFooter() {
                 href={site.instagram}
                 rel="noopener"
                 target="_blank"
-                className="inline-block rounded-full border border-paper/30 px-4 py-2 transition-colors hover:bg-paper hover:text-ink"
+                className="inline-block rounded-full border border-paper/30 px-4 py-2 press hover:bg-paper hover:text-ink"
               >
                 Instagram
               </a>
@@ -64,7 +64,7 @@ export default function SiteFooter() {
                 href={site.yelp}
                 rel="noopener"
                 target="_blank"
-                className="inline-block rounded-full border border-paper/30 px-4 py-2 transition-colors hover:bg-paper hover:text-ink"
+                className="inline-block rounded-full border border-paper/30 px-4 py-2 press hover:bg-paper hover:text-ink"
               >
                 Yelp
               </a>

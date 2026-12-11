@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  // Hide the Next.js "N" development badge (errors still show while developing).
+  devIndicators: false,
   // Pre-launch: keep pages and images out of search indexes (no canonical is set).
   async headers() {
     return [

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Coastal Countertops & Tile emblem: teal disc with coral branches (from the logo's "O") -->
+  <circle cx="32" cy="32" r="31" fill="#265E5B"/>
+  <g fill="none" stroke="#F4FBFA" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 60 V36 L24 26 L22 12"/>
+    <path d="M24 26 L17 22 L14 14"/>
+    <path d="M32 36 L40 26 L42 11"/>
+    <path d="M40 26 L48 22 L51 15"/>
+    <path d="M32 44 L22 40 L12 38"/>
+    <path d="M32 44 L43 40 L53 39"/>
+    <path d="M32 36 L31 22 L33 8"/>
+  </g>
+</svg>

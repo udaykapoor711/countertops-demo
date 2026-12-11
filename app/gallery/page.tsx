@@ -32,7 +32,7 @@ export default function GalleryPage() {
 
       {/* Featured photo, full width */}
       <figure>
-        <div className="relative aspect-[16/10] overflow-hidden bg-stone sm:aspect-[2/1]">
+        <div className="reveal relative aspect-[16/10] overflow-hidden bg-stone sm:aspect-[2/1]">
           <Image
             src="/images/work/open-kitchen-island.webp"
             alt="Open-plan white kitchen with a large veined island, range hood and tray ceiling"

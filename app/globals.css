@@ -11,6 +11,13 @@
   --teal: #265e5b;
   --teal-deep: #10302e;
   --sage: #a6bfbf;
+
+  /* Motion tokens */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* entrances, hover movement, press */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* on-screen movement */
+
+  /* Lets <details> panels animate to height: auto (progressive enhancement) */
+  interpolate-size: allow-keywords;
 }
 
 @theme inline {
@@ -69,45 +76,187 @@ body {
   outline-offset: 3px;
 }
 
+/* ---------- Motion ---------- */
+
 /* Underline that grows from the left — used on text links */
 .link-line {
   background-image: linear-gradient(currentColor, currentColor);
   background-size: 0% 1px;
   background-position: 0 100%;
   background-repeat: no-repeat;
-  transition: background-size 0.35s ease;
+  transition:
+    background-size 220ms var(--ease-out),
+    color 150ms ease;
 }
-.link-line:hover,
 .link-line:focus-visible {
   background-size: 100% 1px;
 }
 
 /* Slow photo zoom on hover for project tiles */
 .photo-zoom img {
-  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.photo-zoom:hover img {
-  transform: scale(1.04);
+  transition: transform 900ms var(--ease-out);
 }
 
-/* Slow horizontal drift for the hero caption band */
+/* Hover motion only for real pointers — taps on touch screens would leave it stuck on */
+@media (hover: hover) and (pointer: fine) {
+  .link-line:hover {
+    background-size: 100% 1px;
+  }
+  .photo-zoom:hover img,
+  .group:hover .photo-zoom img {
+    transform: scale(1.04);
+  }
+  /* Hovering anywhere on a card or row underlines its link label */
+  .group:hover .link-line {
+    background-size: 100% 1px;
+  }
+  .disclosure summary:hover .disclosure-title,
+  .disclosure summary:hover .disclosure-icon {
+    color: var(--teal);
+  }
+}
+
+/* Press feedback for buttons: color on hover, a slight press on click */
+.press {
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+.press:active {
+  transform: scale(0.97);
+}
+
+/* Hero word band: endless drift, moved as one compositor layer */
 @keyframes drift {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 .drift {
   animation: drift 40s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+/* Soft edges so words fade in and out instead of being cut off */
+.band-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .drift {
-    animation: none;
+/* Hero entrance: photos wipe up from the bottom, staggered via --delay */
+@keyframes reveal {
+  from {
+    clip-path: inset(100% 0 0 0);
   }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.reveal {
+  animation: reveal 700ms var(--ease-out) var(--delay, 0ms) both;
+}
+.reveal img {
+  animation: settle 1100ms var(--ease-out) var(--delay, 0ms) both;
+}
+.band-in {
+  animation: fade-in 600ms var(--ease-out) 450ms both;
+}
+
+/* Mobile menu panel: grows from the Menu button (top right) when opened */
+.menu-panel {
+  transform-origin: top right;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+details[open] > .menu-panel {
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.97) translateY(-4px);
+  }
+}
+
+/* Accordions (FAQs, project checklist): the panel opens to its height and fades in.
+   Browsers without ::details-content simply open instantly. */
+.disclosure-title,
+.disclosure-icon {
+  transition: color 150ms ease;
+}
+.disclosure-icon {
+  transition:
+    color 150ms ease,
+    transform 220ms var(--ease-out);
+}
+.disclosure[open] .disclosure-icon {
+  transform: rotate(45deg);
+}
+.disclosure::details-content {
+  block-size: 0;
+  overflow: clip;
+  opacity: 0;
+  transition:
+    block-size 280ms var(--ease-out),
+    opacity 200ms ease,
+    content-visibility 280ms allow-discrete;
+}
+.disclosure[open]::details-content {
+  block-size: auto;
+  opacity: 1;
+}
+
+/* Reduced motion: keep fades that aid comprehension, drop movement */
+@media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .drift {
+    animation: none;
   }
   .photo-zoom img,
   .link-line {
     transition: none;
+  }
+  .press:active {
+    transform: none;
+  }
+  .reveal {
+    animation: fade-in 300ms ease both;
+  }
+  .reveal img {
+    animation: none;
+  }
+  .menu-panel {
+    transition: opacity 180ms ease;
+  }
+  .disclosure-icon {
+    transition: color 150ms ease;
+  }
+  .disclosure::details-content {
+    transition:
+      opacity 200ms ease,
+      content-visibility 200ms allow-discrete;
+  }
+  details[open] > .menu-panel {
+    @starting-style {
+      transform: none;
+    }
   }
 }

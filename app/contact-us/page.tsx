@@ -124,7 +124,7 @@ export default function ContactPage() {
                 {materialOptions.map((m) => (
                   <label key={m} className="cursor-pointer">
                     <input type="checkbox" name="materials" value={m} className="peer sr-only" />
-                    <span className="inline-block rounded-full border border-ink/25 bg-paper px-4 py-2 text-[12px] transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-teal">
+                    <span className="inline-block rounded-full border border-ink/25 bg-paper px-4 py-2 text-[12px] press peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-teal">
                       {m}
                     </span>
                   </label>
@@ -148,7 +148,7 @@ export default function ContactPage() {
             <div className="sm:col-span-2">
               <button
                 type="submit"
-                className={`${label} inline-flex cursor-pointer items-center gap-2 bg-ink px-7 py-4 text-paper transition-colors hover:bg-teal`}
+                className={`${label} inline-flex cursor-pointer items-center gap-2 bg-ink px-7 py-4 text-paper press hover:bg-teal`}
               >
                 Send message <span aria-hidden="true">→</span>
               </button>

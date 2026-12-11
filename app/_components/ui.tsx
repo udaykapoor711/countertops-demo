@@ -1,11 +1,11 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { site } from "../_lib/site";
 
 /* Shared design tokens used across every page */
 export const pad = "px-5 sm:px-8 lg:px-12";
 export const label = "text-[11px] font-semibold uppercase tracking-[0.08em]";
-export const btn = `${label} inline-flex w-fit items-center gap-2 border border-ink px-5 py-3 transition-colors hover:bg-ink hover:text-paper`;
+export const btn = `${label} inline-flex w-fit items-center gap-2 border border-ink px-5 py-3 press hover:bg-ink hover:text-paper`;
 export const h2Class =
   "font-display text-[clamp(1.7rem,3.2vw,2.6rem)] font-medium leading-[1.12] tracking-[-0.025em]";
 
@@ -115,7 +115,11 @@ export function PhotoStrip({ photos, band }: { photos: Photo[]; band?: string[] 
   return (
     <div className="relative grid grid-cols-3 gap-1">
       {photos.map((p, i) => (
-        <div key={p.src} className="relative aspect-[3/4] overflow-hidden bg-stone xl:aspect-[4/5]">
+        <div
+          key={p.src}
+          style={{ "--delay": `${i * 60}ms` } as CSSProperties}
+          className="reveal relative aspect-[3/4] overflow-hidden bg-stone xl:aspect-[4/5]"
+        >
           <Image
             src={p.src}
             alt={p.alt}
@@ -129,7 +133,7 @@ export function PhotoStrip({ photos, band }: { photos: Photo[]; band?: string[] 
       {band && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-[14%] overflow-hidden"
+          className="band-mask band-in pointer-events-none absolute inset-x-0 bottom-[14%] overflow-hidden"
         >
           <div className="drift flex w-max whitespace-nowrap font-display text-[7cqw] font-medium leading-none tracking-[-0.04em] text-paper/80">
             {[0, 1].map((k) => (
@@ -273,7 +277,7 @@ export function CtaBand({
         <div className="md:pl-10">
           <a
             href="/contact-us"
-            className="block w-fit border-b-[3px] border-paper pb-2 font-display text-[clamp(2.4rem,6.6cqw,5.6rem)] font-semibold uppercase leading-none tracking-[-0.03em] transition-colors hover:border-sage hover:text-sage"
+            className="block w-fit border-b-[3px] border-paper pb-2 font-display text-[clamp(2.4rem,6.6cqw,5.6rem)] font-semibold uppercase leading-none tracking-[-0.03em] press hover:border-sage hover:text-sage"
           >
             Book a visit
           </a>
@@ -299,12 +303,12 @@ export function CtaBand({
 /* Accessible no-JS accordion item used for FAQs and checklists */
 export function Disclosure({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <details className="group border-b border-line">
+    <details className="disclosure border-b border-line">
       <summary className="flex cursor-pointer list-none items-baseline justify-between gap-6 py-5 [&::-webkit-details-marker]:hidden">
-        <h3 className="font-display text-[clamp(1.05rem,1.5vw,1.25rem)] font-medium tracking-[-0.01em]">
+        <h3 className="disclosure-title font-display text-[clamp(1.05rem,1.5vw,1.25rem)] font-medium tracking-[-0.01em]">
           {title}
         </h3>
-        <span aria-hidden="true" className="text-xl leading-none text-ink-soft group-open:rotate-45 transition-transform">
+        <span aria-hidden="true" className="disclosure-icon text-xl leading-none text-ink-soft">
           +
         </span>
       </summary>

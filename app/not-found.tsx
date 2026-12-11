@@ -29,13 +29,13 @@ export default function NotFound() {
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href="/"
-            className="inline-flex items-center rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-teal"
+            className="inline-flex items-center rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper press hover:bg-teal"
           >
             Back to the homepage
           </a>
           <a
             href="/contact-us"
-            className="inline-flex items-center rounded-full border border-ink px-6 py-3 text-sm font-medium transition-colors hover:bg-ink hover:text-paper"
+            className="inline-flex items-center rounded-full border border-ink px-6 py-3 text-sm font-medium press hover:bg-ink hover:text-paper"
           >
             Contact Denise or Brittney
           </a>

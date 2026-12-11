@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { CtaBand, ProjectGrid } from "./_components/ui";
 import { site } from "./_lib/site";
 
@@ -142,7 +143,7 @@ export default function Home() {
             </div>
             <a
               href="/contact-us"
-              className={`${label} inline-flex w-fit items-center gap-2 border border-ink px-5 py-3 transition-colors hover:bg-ink hover:text-paper`}
+              className={`${label} inline-flex w-fit items-center gap-2 border border-ink px-5 py-3 press hover:bg-ink hover:text-paper`}
             >
               Book a visit <span aria-hidden="true">→</span>
             </a>
@@ -151,7 +152,11 @@ export default function Home() {
 
         <div className="relative grid grid-cols-3 gap-1">
           {heroPhotos.map((p, i) => (
-            <div key={p.src} className="relative aspect-[3/4] overflow-hidden bg-stone xl:aspect-[4/5]">
+            <div
+              key={p.src}
+              style={{ "--delay": `${i * 60}ms` } as CSSProperties}
+              className="reveal relative aspect-[3/4] overflow-hidden bg-stone xl:aspect-[4/5]"
+            >
               <Image
                 src={p.src}
                 alt={p.alt}
@@ -166,7 +171,7 @@ export default function Home() {
           {/* Drifting caption across the photos, like the names in the reference */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-[14%] overflow-hidden"
+            className="band-mask band-in pointer-events-none absolute inset-x-0 bottom-[14%] overflow-hidden"
           >
             <div className="drift flex w-max whitespace-nowrap font-display text-[7cqw] font-medium leading-none tracking-[-0.04em] text-paper/80">
               {[0, 1].map((k) => (
@@ -240,7 +245,7 @@ export default function Home() {
               </p>
               <a
                 href="/contact-us"
-                className={`${label} mt-6 inline-flex items-center gap-2 border border-ink bg-paper px-5 py-3 transition-colors hover:bg-ink hover:text-paper`}
+                className={`${label} mt-6 inline-flex items-center gap-2 border border-ink bg-paper px-5 py-3 press hover:bg-ink hover:text-paper`}
               >
                 Book a visit <span aria-hidden="true">→</span>
               </a>
